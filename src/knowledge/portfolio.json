@@ -1,0 +1,66 @@
+{
+  "id": "portfolio",
+  "category": "portfolio",
+  "label": "Portfolio website",
+  "description": "Personal or small-team portfolio showing work, case studies, skills, testimonials and contact details.",
+  "keywords": ["portfolio", "personal website", "personal site", "showcase", "case studies", "work samples", "designer portfolio", "developer portfolio", "resume website"],
+  "typicalFeatures": [
+    { "name": "Project gallery", "keywords": ["gallery", "projects", "work", "showcase"] },
+    { "name": "Case study pages", "keywords": ["case study", "case studies", "details"] },
+    { "name": "About / bio section", "keywords": ["about", "bio", "who i am", "about me"] },
+    { "name": "Skills or services list", "keywords": ["skills", "services", "expertise"] },
+    { "name": "Contact form", "keywords": ["contact", "contact form", "get in touch", "email"] },
+    { "name": "Testimonials", "keywords": ["testimonial", "reviews", "client feedback"] },
+    { "name": "Blog or writing", "keywords": ["blog", "writing", "articles"] },
+    { "name": "CV / resume download", "keywords": ["cv", "resume", "download"] }
+  ],
+  "questionCategories": [
+    {
+      "name": "Purpose and audience",
+      "questions": [
+        { "text": "What is the main goal: attracting clients, applying for jobs, or personal branding?", "priority": "Critical", "reason": "The goal determines which work and calls to action are featured." },
+        { "text": "Who should be impressed, and what should they do after visiting?", "priority": "Critical", "reason": "Audience and action define the page hierarchy." },
+        { "text": "Which projects must be featured, and in what order?", "priority": "Critical", "reason": "Project selection is the core content decision." }
+      ]
+    },
+    {
+      "name": "Content and case studies",
+      "questions": [
+        { "text": "Do you have case study write-ups, or should we draft them from your notes?", "priority": "Important", "reason": "Case studies need narrative, not just screenshots." },
+        { "text": "Can you share visual assets and permission to display client work publicly?", "priority": "Critical", "reason": "Confidential work cannot be shown without permission." },
+        { "text": "Would you like testimonials or client logos included?", "priority": "Optional", "reason": "Social proof strengthens credibility." }
+      ]
+    },
+    {
+      "name": "Design",
+      "questions": [
+        { "text": "What visual style do you want: minimal, bold, playful, editorial?", "priority": "Important", "reason": "Style should match the work being showcased." },
+        { "text": "Do you have an existing logo, colour palette or typography?", "priority": "Important", "reason": "Existing assets anchor a consistent identity." },
+        { "text": "Are there portfolio sites you admire? What specifically do you like?", "priority": "Optional", "reason": "References make taste concrete." }
+      ]
+    },
+    {
+      "name": "Technical requirements",
+      "questions": [
+        { "text": "Do you need a CMS to add projects yourself, or is a static site acceptable?", "priority": "Important", "reason": "Editing needs change platform and maintenance." },
+        { "text": "Do you need a custom domain, email forwarding or hosting setup?", "priority": "Important", "reason": "Domain and email logistics are usually the user's responsibility." },
+        { "text": "Should the site be optimised for SEO and fast loading?", "priority": "Optional", "reason": "Discoverability matters for inbound work." }
+      ]
+    },
+    {
+      "name": "Budget and timeline",
+      "questions": [
+        { "text": "What is your budget range?", "priority": "Important", "reason": "Budget determines whether templates or custom design are appropriate." },
+        { "text": "Is there a date when you need the portfolio live?", "priority": "Important", "reason": "Deadlines affect content and design scope." }
+      ]
+    }
+  ],
+  "followUpRules": [
+    { "afterQuestionKeywords": ["case study", "case studies", "write-ups"], "answerKeywords": ["no", "draft", "need help", "notes"], "question": "For each case study, what problem did you solve, what was your role, and what was the measurable result?", "priority": "Critical", "reason": "Good case studies need problem, role and outcome." },
+    { "afterQuestionKeywords": ["permission", "client work", "publicly"], "answerKeywords": ["no", "not sure", "confidential", "some"], "question": "Which projects must be anonymised or excluded from the portfolio?", "priority": "Critical", "reason": "Confidentiality restrictions must be handled before design." },
+    { "afterQuestionKeywords": ["cms", "edit projects", "add projects"], "answerKeywords": ["yes", "need", "want"], "question": "How often will you add or update projects, and do you need to preview before publishing?", "priority": "Important", "reason": "Update cadence determines whether a CMS is worth the cost." },
+    { "afterQuestionKeywords": ["contact form", "contact", "get in touch"], "answerKeywords": ["yes", "need", "want"], "question": "Where should enquiries be delivered, and should the form filter out spam?", "priority": "Important", "reason": "Delivery and spam handling are needed before launch." }
+  ],
+  "commonMissingRequirements": ["Featured project list", "Asset permissions", "Case study structure", "Domain ownership", "Contact destination", "Tone of voice", "SEO metadata"],
+  "dependencies": ["Selected work and assets before design", "Permission for client work before publication", "Domain access before launch"]
+}

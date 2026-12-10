@@ -1,0 +1,26 @@
+{
+  "name": "briefready-ai-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI intelligence engine that turns vague client requests into structured project requirements by asking intelligent questions.",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc && node scripts/copy-knowledge.mjs",
+    "start": "npm run build && node dist/server.js",
+    "start:dist": "node dist/server.js",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.13.0",
+    "typescript": "^5.7.3"
+  }
+}

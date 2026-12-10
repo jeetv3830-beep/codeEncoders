@@ -1,0 +1,94 @@
+{
+  "id": "ecommerce",
+  "category": "ecommerce",
+  "label": "E-commerce website",
+  "description": "Online store with product catalogue, cart, checkout, payments, customer accounts and order management.",
+  "keywords": ["ecommerce", "e-commerce", "online store", "online shop", "shop", "store", "marketplace", "product catalogue", "product catalog", "checkout", "cart", "sell online", "shopping cart"],
+  "typicalFeatures": [
+    { "name": "Product catalogue", "keywords": ["product", "catalogue", "catalog", "items for sale"] },
+    { "name": "Product search and filters", "keywords": ["search", "filter", "category"] },
+    { "name": "Shopping cart", "keywords": ["cart", "basket", "checkout"] },
+    { "name": "Payments", "keywords": ["payment", "pay", "stripe", "paypal", "razorpay", "gateway", "card"] },
+    { "name": "Customer accounts and authentication", "keywords": ["account", "login", "sign up", "register", "authentication", "auth"] },
+    { "name": "Order management", "keywords": ["order", "orders", "invoice"] },
+    { "name": "Inventory management", "keywords": ["inventory", "stock", "warehouse"] },
+    { "name": "Reviews and ratings", "keywords": ["review", "rating", "feedback"] },
+    { "name": "Admin dashboard", "keywords": ["admin", "dashboard", "back office", "manage products"] },
+    { "name": "Shipping and delivery", "keywords": ["shipping", "delivery", "shipping cost", "tracking"] }
+  ],
+  "questionCategories": [
+    {
+      "name": "Business",
+      "questions": [
+        { "text": "What products will you sell, and roughly how many SKUs or product variants are there?", "priority": "Critical", "reason": "Catalogue size and variants determine data model and search design." },
+        { "text": "Which countries, regions or customer segments are you selling to?", "priority": "Important", "reason": "Market affects currency, tax, shipping and language requirements." },
+        { "text": "Do you already have product data, images and prices, or must they be created?", "priority": "Important", "reason": "Product data readiness is a frequent launch blocker." }
+      ]
+    },
+    {
+      "name": "Products",
+      "questions": [
+        { "text": "Do products have options such as size, colour or custom fields?", "priority": "Critical", "reason": "Variants change catalogue, cart and inventory logic." },
+        { "text": "Who can add or edit products, and do you need bulk import or export?", "priority": "Important", "reason": "Catalogue operations determine admin features." },
+        { "text": "Do you need product search, filters, sorting or comparison?", "priority": "Important", "reason": "Discovery features depend on catalogue size." }
+      ]
+    },
+    {
+      "name": "Payments",
+      "questions": [
+        { "text": "Which payment methods must be supported at launch (cards, wallets, UPI, cash on delivery)?", "priority": "Critical", "reason": "Payment options are required before checkout can be built." },
+        { "text": "Do you already have a payment gateway account, or should we recommend one?", "priority": "Important", "reason": "Gateway credentials and fee structure affect integration." },
+        { "text": "Will prices include tax, and how should tax be calculated?", "priority": "Important", "reason": "Tax rules affect pricing display and invoices." }
+      ]
+    },
+    {
+      "name": "Customer accounts",
+      "questions": [
+        { "text": "Do you need authentication, or should checkout allow guest orders?", "priority": "Critical", "reason": "This is the branching decision for the whole account subsystem." },
+        { "text": "Do you need different roles for administrators and customers?", "priority": "Important", "reason": "Role separation protects admin operations and customer data." },
+        { "text": "Should customers be able to save addresses, wishlists and order history?", "priority": "Important", "reason": "Account features affect data model and post-purchase experience." }
+      ]
+    },
+    {
+      "name": "Shipping",
+      "questions": [
+        { "text": "Do you ship physical goods? Which regions, and are rates flat or calculated?", "priority": "Critical", "reason": "Shipping rules are needed for a correct checkout total." },
+        { "text": "Do customers need tracking, and will shipping be integrated with a carrier?", "priority": "Important", "reason": "Carrier integration requires accounts and API access." },
+        { "text": "What is your return and refund policy in the product flow?", "priority": "Optional", "reason": "Post-purchase policies affect order states." }
+      ]
+    },
+    {
+      "name": "Design",
+      "questions": [
+        { "text": "Do you have brand guidelines, or should we propose a visual direction?", "priority": "Important", "reason": "Brand assets anchor the design system." },
+        { "text": "Is mobile shopping the primary use case?", "priority": "Important", "reason": "Mobile-first changes layout and checkout design." },
+        { "text": "Are there competitor stores you want to match or differentiate from?", "priority": "Optional", "reason": "References clarify expectations quickly." }
+      ]
+    },
+    {
+      "name": "Technical requirements",
+      "questions": [
+        { "text": "Do you have a preferred platform, framework or existing backend?", "priority": "Important", "reason": "Existing systems constrain architecture choices." },
+        { "text": "Do you need email/SMS notifications for orders?", "priority": "Important", "reason": "Notifications require provider accounts and templates." },
+        { "text": "What are your expectations for page speed and SEO?", "priority": "Optional", "reason": "Storefront SEO affects rendering approach." }
+      ]
+    },
+    {
+      "name": "Budget and timeline",
+      "questions": [
+        { "text": "What is your budget range, and which features are must-haves for version one?", "priority": "Critical", "reason": "Budget and MVP scope must be reconciled early." },
+        { "text": "When do you want to launch, and is there a fixed date?", "priority": "Critical", "reason": "Hard deadlines force scope decisions." }
+      ]
+    }
+  ],
+  "followUpRules": [
+    { "afterQuestionKeywords": ["authentication", "login", "guest orders", "accounts"], "answerKeywords": ["yes", "need", "required", "want"], "question": "Should users log in through Google, email or phone?", "priority": "Critical", "reason": "Once authentication is confirmed, the identity provider must be chosen." },
+    { "afterQuestionKeywords": ["google", "email or phone", "login through", "authentication", "login"], "answerKeywords": ["google", "email", "phone", "both", "and"], "question": "Do you need different roles for administrators and customers?", "priority": "Important", "reason": "Multiple providers imply multiple account types to govern." },
+    { "afterQuestionKeywords": ["payment", "gateway", "payment methods"], "answerKeywords": ["yes", "card", "upi", "stripe", "paypal", "razorpay", "wallet"], "question": "Should the store save payment methods for returning customers, or must every payment be entered fresh?", "priority": "Important", "reason": "Saved cards have PCI and consent implications." },
+    { "afterQuestionKeywords": ["shipping", "ship", "delivery"], "answerKeywords": ["yes", "flat", "calculated", "region", "carrier"], "question": "Do you need delivery status tracking visible to customers in their order history?", "priority": "Important", "reason": "Shipping answers usually lead to tracking expectations." },
+    { "afterQuestionKeywords": ["variants", "size", "colour", "options"], "answerKeywords": ["yes", "size", "color", "colour"], "question": "Do variants need their own stock counts, prices and images?", "priority": "Critical", "reason": "Variant-level data changes inventory and catalogue design." },
+    { "afterQuestionKeywords": ["bulk import", "add or edit products"], "answerKeywords": ["yes", "need", "want"], "question": "In which format will product data arrive (CSV, spreadsheet, API), and how often does it change?", "priority": "Important", "reason": "Import format and cadence determine the admin tooling needed." }
+  ],
+  "commonMissingRequirements": ["Tax rules", "Return/refund policy", "Product data format", "Payment gateway credentials", "Shipping rate table", "Order notification templates", "Admin roles", "Analytics goals"],
+  "dependencies": ["Product data and images before catalogue build", "Payment gateway account before checkout integration", "Shipping rates before checkout totals", "Tax rules before invoice generation"]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "food-delivery",
+  "category": "food-delivery",
+  "label": "Food delivery application",
+  "description": "Ordering platform for restaurants: menus, cart, checkout, delivery tracking, rider management and order status updates.",
+  "keywords": ["food delivery", "food ordering", "restaurant app", "delivery app", "food ordering system", "online food order", "swiggy", "zomato", "doordash", "meal delivery", "canteen ordering"],
+  "typicalFeatures": [
+    { "name": "Restaurant/menu browsing", "keywords": ["menu", "restaurant", "browse", "list restaurants"] },
+    { "name": "Cart and checkout", "keywords": ["cart", "checkout", "basket", "order"] },
+    { "name": "Online payments", "keywords": ["payment", "pay", "upi", "card", "wallet", "gateway"] },
+    { "name": "Order tracking", "keywords": ["track", "tracking", "order status", "live location"] },
+    { "name": "Delivery address and zones", "keywords": ["address", "delivery zone", "pincode", "location", "area"] },
+    { "name": "Customer authentication", "keywords": ["login", "sign up", "auth", "account", "register"] },
+    { "name": "Rider or driver management", "keywords": ["rider", "driver", "delivery partner", "courier"] },
+    { "name": "Restaurant admin panel", "keywords": ["admin", "restaurant panel", "manage menu", "dashboard"] },
+    { "name": "Ratings and reviews", "keywords": ["rating", "review", "feedback"] },
+    { "name": "Notifications", "keywords": ["notification", "sms", "push", "alert"] }
+  ],
+  "questionCategories": [
+    {
+      "name": "Business model",
+      "questions": [
+        { "text": "Is this for one restaurant, a single city, or a multi-restaurant marketplace?", "priority": "Critical", "reason": "Marketplace versus single-tenant changes the entire data model." },
+        { "text": "Who fulfils deliveries: your own riders, restaurant staff, or a third-party service?", "priority": "Critical", "reason": "Fulfilment ownership determines tracking and assignment logic." },
+        { "text": "How do restaurants or riders onboard and get paid?", "priority": "Important", "reason": "Settlement flows need explicit rules." }
+      ]
+    },
+    {
+      "name": "Menu and ordering",
+      "questions": [
+        { "text": "Who creates and updates menus, and how often do items go out of stock?", "priority": "Critical", "reason": "Menu ownership and availability are core operating concerns." },
+        { "text": "Do items need variants, add-ons, combos or dietary tags?", "priority": "Critical", "reason": "Customisation changes cart pricing and order details." },
+        { "text": "Can customers schedule orders for later or place only immediate orders?", "priority": "Important", "reason": "Scheduling adds state and rider planning complexity." }
+      ]
+    },
+    {
+      "name": "Payments and pricing",
+      "questions": [
+        { "text": "Which payment methods must be supported, including cash on delivery?", "priority": "Critical", "reason": "Payment mix is essential for checkout." },
+        { "text": "How are delivery fees, taxes, discounts and tips calculated?", "priority": "Critical", "reason": "Order total composition must be agreed before checkout." },
+        { "text": "Do you need refunds for cancelled orders?", "priority": "Important", "reason": "Refund rules affect payment and order states." }
+      ]
+    },
+    {
+      "name": "Delivery and tracking",
+      "questions": [
+        { "text": "Which delivery zones do you cover, and how is a pincode checked for serviceability?", "priority": "Critical", "reason": "Serviceability rules prevent invalid orders." },
+        { "text": "Do customers need live rider location, or just status updates?", "priority": "Important", "reason": "Live tracking needs location permissions and extra infrastructure." },
+        { "text": "What happens if no rider accepts an order?", "priority": "Important", "reason": "Assignment failure handling is an operational reality." }
+      ]
+    },
+    {
+      "name": "Accounts and roles",
+      "questions": [
+        { "text": "Do you need authentication for customers, and which login methods?", "priority": "Critical", "reason": "Account choice affects checkout speed and order history." },
+        { "text": "Do you need different roles for customers, restaurants, riders and admins?", "priority": "Critical", "reason": "Four distinct actor types need separate permissions." },
+        { "text": "Do customers need saved addresses and order history?", "priority": "Important", "reason": "Repeat ordering depends on saved context." }
+      ]
+    },
+    {
+      "name": "Platform and budget",
+      "questions": [
+        { "text": "Do you need a mobile app, a website, or both for customers and riders?", "priority": "Critical", "reason": "Platform count multiplies build and testing effort." },
+        { "text": "What is the budget range and the target launch date?", "priority": "Critical", "reason": "Food delivery scope must be phased carefully." }
+      ]
+    }
+  ],
+  "followUpRules": [
+    { "afterQuestionKeywords": ["authentication", "login", "sign up", "account"], "answerKeywords": ["yes", "need", "want", "required"], "question": "Should users log in through Google, email or phone?", "priority": "Critical", "reason": "Identity provider choice affects checkout speed." },
+    { "afterQuestionKeywords": ["google", "email or phone", "login through", "authentication", "login"], "answerKeywords": ["google", "email", "phone", "both", "and"], "question": "Do you need different roles for customers, restaurant staff, riders and administrators?", "priority": "Critical", "reason": "Each actor type needs its own permissions." },
+    { "afterQuestionKeywords": ["variants", "add-ons", "customisation", "customization"], "answerKeywords": ["yes", "size", "extra", "combo", "spicy"], "question": "Do variants and add-ons need separate prices and stock counts?", "priority": "Critical", "reason": "Pricing and availability must be tracked per option." },
+    { "afterQuestionKeywords": ["live rider location", "tracking", "rider location"], "answerKeywords": ["yes", "live", "location", "gps"], "question": "How often should location update, and should riders control when tracking is on?", "priority": "Important", "reason": "Update frequency and consent affect battery and privacy." },
+    { "afterQuestionKeywords": ["cash on delivery", "payment methods", "refund"], "answerKeywords": ["cash", "upi", "card", "refund", "wallet"], "question": "Should the app accept online payments at all, or start with cash on delivery only?", "priority": "Critical", "reason": "This determines gateway integration and reconciliation work." },
+    { "afterQuestionKeywords": ["delivery zones", "serviceability", "pincode"], "answerKeywords": ["yes", "zone", "pincode", "area", "city"], "question": "Who maintains the zone list, and can it be edited without a code change?", "priority": "Important", "reason": "Zone maintenance is an ongoing operational need." }
+  ],
+  "commonMissingRequirements": ["Delivery zone list", "Rider assignment rules", "Menu ownership", "Refund policy", "Tax and fee rules", "Settlement process", "Cancellation states", "Store hours per restaurant"],
+  "dependencies": ["Restaurant menus before ordering features", "Delivery zones before checkout serviceability", "Payment gateway before online payment testing", "Rider onboarding before live tracking"]
+}

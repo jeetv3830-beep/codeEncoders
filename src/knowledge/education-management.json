@@ -1,0 +1,71 @@
+{
+  "id": "education-management",
+  "category": "education-management",
+  "label": "Education management system",
+  "description": "School or institute system for students, teachers, classes, attendance, exams, fees, timetables and parent communication.",
+  "keywords": ["school management", "school management system", "education management", "student management", "college management", "institute management", "lms", "learning management", "attendance system", "timetable", "exam system", "school app", "student information system"],
+  "typicalFeatures": [
+    { "name": "Student records", "keywords": ["student", "students", "admission", "enrollment", "enrolment"] },
+    { "name": "Teacher and staff management", "keywords": ["teacher", "teachers", "staff", "faculty"] },
+    { "name": "Attendance tracking", "keywords": ["attendance", "present", "absent", "leave"] },
+    { "name": "Timetable / schedule", "keywords": ["timetable", "schedule", "classes", "period"] },
+    { "name": "Exams and results", "keywords": ["exam", "exams", "result", "results", "grades", "marks"] },
+    { "name": "Fee management", "keywords": ["fee", "fees", "payment", "invoice", "dues"] },
+    { "name": "Assignments and homework", "keywords": ["assignment", "homework", "submission"] },
+    { "name": "Parent portal or notifications", "keywords": ["parent", "parents", "notification", "sms", "message"] },
+    { "name": "Library or resources", "keywords": ["library", "books", "resources"] },
+    { "name": "Transport management", "keywords": ["bus", "transport", "route", "pickup"] }
+  ],
+  "questionCategories": [
+    {
+      "name": "Institution context",
+      "questions": [
+        { "text": "What type of institution is this, and roughly how many students, teachers and classes?", "priority": "Critical", "reason": "Scale affects performance, data design and pricing." },
+        { "text": "Which modules must exist in version one?", "priority": "Critical", "reason": "School systems are broad; an explicit module list is essential." },
+        { "text": "Is there an existing system or spreadsheet set that must be replaced or migrated?", "priority": "Important", "reason": "Migration and dual-running needs are common." }
+      ]
+    },
+    {
+      "name": "Academics",
+      "questions": [
+        { "text": "How are classes, sections, subjects and academic years structured?", "priority": "Critical", "reason": "The academic hierarchy drives most relationships in the data model." },
+        { "text": "How is attendance recorded and who approves corrections?", "priority": "Critical", "reason": "Attendance correction rules affect trust in the data." },
+        { "text": "How are exams, grading scales and report cards defined?", "priority": "Critical", "reason": "Grading rules vary widely between institutions." }
+      ]
+    },
+    {
+      "name": "People and roles",
+      "questions": [
+        { "text": "Which roles need access: admin, principal, teacher, student, parent, accountant?", "priority": "Critical", "reason": "Role separation is the main security requirement in a school system." },
+        { "text": "What can parents see, and can they communicate with teachers through the system?", "priority": "Important", "reason": "Parent access exposes sensitive data and needs limits." },
+        { "text": "Do teachers need different access for different classes?", "priority": "Important", "reason": "Class-level permissions prevent cross-class data exposure." }
+      ]
+    },
+    {
+      "name": "Fees and operations",
+      "questions": [
+        { "text": "How are fees structured, and are online payments required?", "priority": "Critical", "reason": "Fee collection and reconciliation are core workflows." },
+        { "text": "Do you need transport, library or hostel management in the first version?", "priority": "Important", "reason": "These are separate modules with their own data." },
+        { "text": "Which notices or reminders must be sent, and by which channel?", "priority": "Important", "reason": "Notification channels need accounts and consent." }
+      ]
+    },
+    {
+      "name": "Technical and compliance",
+      "questions": [
+        { "text": "Are there rules about storing minors' personal data, and who may access it?", "priority": "Critical", "reason": "Child data requires strict access and retention controls." },
+        { "text": "Do you need web access, a mobile app, or both — and for which roles?", "priority": "Critical", "reason": "Different roles use different devices." },
+        { "text": "What are the budget range and the go-live date (for example, start of a term)?", "priority": "Critical", "reason": "School deadlines are tied to academic terms." }
+      ]
+    }
+  ],
+  "followUpRules": [
+    { "afterQuestionKeywords": ["roles", "principal", "teacher", "parent", "access"], "answerKeywords": ["yes", "admin", "teacher", "parent", "student", "different"], "question": "Should each role see only its own records, or can administrators override access across the whole institution?", "priority": "Critical", "reason": "Override rules define the security model." },
+    { "afterQuestionKeywords": ["attendance", "absent", "leave"], "answerKeywords": ["yes", "teacher", "daily", "period"], "question": "Who can mark or correct attendance after it has been submitted, and is there an approval step?", "priority": "Critical", "reason": "Uncontrolled edits undermine attendance records." },
+    { "afterQuestionKeywords": ["exams", "grading", "marks", "report card"], "answerKeywords": ["yes", "grade", "marks", "percentage", "gpa"], "question": "Do parents and students see results immediately, or only after teacher approval?", "priority": "Important", "reason": "Result release timing is a policy decision." },
+    { "afterQuestionKeywords": ["fee", "fees", "online payments", "dues"], "answerKeywords": ["yes", "online", "cash", "upi", "card"], "question": "Who issues and reconciles fee receipts, and do you need defaulter lists?", "priority": "Important", "reason": "Accountability for fee records must be explicit." },
+    { "afterQuestionKeywords": ["parent", "notices", "reminders", "sms"], "answerKeywords": ["yes", "sms", "app", "email", "whatsapp"], "question": "Can parents opt out of each notification type, and do you need delivery receipts?", "priority": "Optional", "reason": "Consent and delivery tracking affect messaging design." },
+    { "afterQuestionKeywords": ["migration", "existing system", "spreadsheet"], "answerKeywords": ["yes", "excel", "csv", "old", "spreadsheet"], "question": "Who validates imported student records before the system goes live?", "priority": "Critical", "reason": "Bad student data causes real operational harm." }
+  ],
+  "commonMissingRequirements": ["Academic year structure", "Grading policy", "Attendance correction owner", "Role-permission matrix", "Fee reconciliation owner", "Student data retention policy", "Parent consent rules", "Term-based go-live date"],
+  "dependencies": ["Academic structure before data modelling", "Existing records before migration", "Role matrix before access control", "Payment gateway before online fee collection"]
+}

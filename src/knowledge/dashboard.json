@@ -1,0 +1,68 @@
+{
+  "id": "dashboard",
+  "category": "dashboard",
+  "label": "Analytics dashboard",
+  "description": "Data visualisation interface with charts, filters, KPIs and role-based access to metrics.",
+  "keywords": ["dashboard", "analytics", "analytics dashboard", "data visualization", "data visualisation", "reporting", "bi tool", "kpi", "pivot table"],
+  "typicalFeatures": [
+    { "name": "KPI summary cards", "keywords": ["kpi", "metric", "summary", "summary cards"] },
+    { "name": "Charts and graphs", "keywords": ["chart", "graph", "visualization", "visualisation", "line chart", "bar chart"] },
+    { "name": "Filters and date ranges", "keywords": ["filter", "date range", "date picker", "segment"] },
+    { "name": "Data source connectors", "keywords": ["data source", "database", "api", "integration", "csv"] },
+    { "name": "Scheduled reports or exports", "keywords": ["export", "report", "pdf", "email report", "csv download"] },
+    { "name": "Authentication and roles", "keywords": ["login", "auth", "role", "permission", "access"] },
+    { "name": "Alerts", "keywords": ["alert", "threshold", "notification"] },
+    { "name": "Drill-down views", "keywords": ["drill down", "details", "detail view"] }
+  ],
+  "questionCategories": [
+    {
+      "name": "Business and metrics",
+      "questions": [
+        { "text": "Which decisions should this dashboard support, and who makes them?", "priority": "Critical", "reason": "Dashboards fail when they are built without a decision in mind." },
+        { "text": "Which exact KPIs must appear on the first screen, and how is each calculated?", "priority": "Critical", "reason": "Metric definitions must be agreed before implementation." },
+        { "text": "What frequency should the data refresh: real time, hourly, daily?", "priority": "Critical", "reason": "Refresh frequency drives architecture and cost." }
+      ]
+    },
+    {
+      "name": "Data sources",
+      "questions": [
+        { "text": "Where does the data come from today (databases, spreadsheets, third-party APIs)?", "priority": "Critical", "reason": "Source availability and quality gate the whole project." },
+        { "text": "Who owns each data source, and how do we get credentials or exports?", "priority": "Important", "reason": "Access delays are a common blocker." },
+        { "text": "Are there conflicting definitions of the same metric across teams?", "priority": "Important", "reason": "Unresolved definitions produce distrust in the dashboard." }
+      ]
+    },
+    {
+      "name": "Design and interaction",
+      "questions": [
+        { "text": "Which devices will be used to view the dashboard (desktop, tablet, mobile)?", "priority": "Important", "reason": "Chart density depends on screen size." },
+        { "text": "Which filters, groupings and date ranges must be available?", "priority": "Critical", "reason": "Filters define the query shapes and indexes needed." },
+        { "text": "Do you need drill-down from a KPI to the underlying records?", "priority": "Important", "reason": "Drill-down affects data fetching and permissions." }
+      ]
+    },
+    {
+      "name": "Technical and access",
+      "questions": [
+        { "text": "Do you have a preferred BI or charting library, or should we recommend one?", "priority": "Optional", "reason": "Existing tooling preferences may constrain choices." },
+        { "text": "Who may see which metrics? Do you need role-based access control?", "priority": "Critical", "reason": "Metric-level permissions are a security boundary." },
+        { "text": "Do you need scheduled email reports or CSV/PDF exports?", "priority": "Important", "reason": "Exports require generation and delivery infrastructure." }
+      ]
+    },
+    {
+      "name": "Budget and timeline",
+      "questions": [
+        { "text": "What is the budget range, and is there an existing data warehouse?", "priority": "Critical", "reason": "Warehouse availability strongly affects cost." },
+        { "text": "When must the first version be available?", "priority": "Important", "reason": "Timeline determines whether to start with a limited KPI set." }
+      ]
+    }
+  ],
+  "followUpRules": [
+    { "afterQuestionKeywords": ["kpi", "metric", "calculation"], "answerKeywords": ["yes", "revenue", "users", "sales", "conversion", "churn"], "question": "Should each KPI show a comparison to a previous period or a target?", "priority": "Important", "reason": "Comparisons turn raw numbers into actionable signals." },
+    { "afterQuestionKeywords": ["role", "permission", "access control", "who may see"], "answerKeywords": ["yes", "roles", "admin", "manager", "different"], "question": "Should users with different roles see different metrics or only different actions?", "priority": "Critical", "reason": "Metric-level visibility is the key security distinction." },
+    { "afterQuestionKeywords": ["filters", "date range", "groupings"], "answerKeywords": ["yes", "date", "region", "team", "category"], "question": "Which filter combinations must be saved as reusable views or dashboards?", "priority": "Optional", "reason": "Saved views indicate repeated workflows." },
+    { "afterQuestionKeywords": ["export", "scheduled report", "email report"], "answerKeywords": ["yes", "pdf", "csv", "email", "weekly"], "question": "Who should receive scheduled reports, and in which format and timezone?", "priority": "Important", "reason": "Delivery details must be explicit before scheduling is built." },
+    { "afterQuestionKeywords": ["real time", "refresh", "frequency"], "answerKeywords": ["real time", "hourly", "daily", "live"], "question": "What delay is acceptable when a source is unavailable — show stale data or show an error?", "priority": "Important", "reason": "Stale-data behaviour affects trust and error handling." },
+    { "afterQuestionKeywords": ["drill down", "underlying records"], "answerKeywords": ["yes", "need", "want"], "question": "Which fields should the drill-down table show, and can users export those rows?", "priority": "Important", "reason": "Drill-down adds data exposure that needs defining." }
+  ],
+  "commonMissingRequirements": ["Metric definitions", "Source credentials", "Refresh SLA", "Timezone rules", "Role-based metric visibility", "Stale-data behaviour", "Export recipients", "Data retention"],
+  "dependencies": ["Source access before metric implementation", "Agreed metric definitions before chart building", "Role matrix before access control work"]
+}

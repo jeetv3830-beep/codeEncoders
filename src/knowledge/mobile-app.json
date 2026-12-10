@@ -1,0 +1,68 @@
+{
+  "id": "mobile-app",
+  "category": "mobile-app",
+  "label": "Mobile application",
+  "description": "Native or cross-platform mobile app distributed through an app store, often with accounts, notifications and device features.",
+  "keywords": ["mobile app", "android app", "ios app", "iphone app", "mobile application", "react native app", "flutter app", "app store", "play store", "mobile application development"],
+  "typicalFeatures": [
+    { "name": "User authentication", "keywords": ["login", "sign up", "authentication", "auth", "register", "account"] },
+    { "name": "Push notifications", "keywords": ["push notification", "notification", "notifications"] },
+    { "name": "User profiles", "keywords": ["profile", "profiles", "settings"] },
+    { "name": "Offline support", "keywords": ["offline", "local storage", "sync"] },
+    { "name": "Camera or media upload", "keywords": ["camera", "photo", "upload", "image", "media"] },
+    { "name": "Location services", "keywords": ["location", "gps", "maps", "geolocation"] },
+    { "name": "In-app purchases or payments", "keywords": ["payment", "purchase", "subscription", "billing", "pay"] },
+    { "name": "Social login", "keywords": ["google login", "facebook login", "apple login", "social login", "oauth"] }
+  ],
+  "questionCategories": [
+    {
+      "name": "Platform and distribution",
+      "questions": [
+        { "text": "Which platforms must be supported at launch: iOS, Android, or both?", "priority": "Critical", "reason": "Platform choice determines tooling, testing and release effort." },
+        { "text": "Native, cross-platform, or is there an existing codebase we must extend?", "priority": "Critical", "reason": "Existing code and team skills strongly affect the approach." },
+        { "text": "Will you publish to the App Store / Play Store, or distribute internally?", "priority": "Important", "reason": "Store publishing adds review guidelines and release logistics." }
+      ]
+    },
+    {
+      "name": "Business and users",
+      "questions": [
+        { "text": "Who is the target user, and what is the single core action they should complete?", "priority": "Critical", "reason": "The core action defines the minimum viable app." },
+        { "text": "Do you need authentication, and if so, what methods (email, phone OTP, Google, Apple)?", "priority": "Critical", "reason": "Authentication choice affects onboarding and identity providers." },
+        { "text": "Do you need different roles for administrators and customers?", "priority": "Important", "reason": "Roles determine what data and actions each user can access." }
+      ]
+    },
+    {
+      "name": "Design and experience",
+      "questions": [
+        { "text": "Do you have UI designs or brand guidelines already, or should they be created?", "priority": "Important", "reason": "Design readiness is a common schedule risk." },
+        { "text": "Is there a minimum supported OS version or device class?", "priority": "Important", "reason": "Support targets affect available APIs and testing matrix." },
+        { "text": "Should the app follow iOS and Android platform conventions or use one shared design?", "priority": "Optional", "reason": "This affects perceived quality and implementation effort." }
+      ]
+    },
+    {
+      "name": "Device features and technical",
+      "questions": [
+        { "text": "Does the app need camera, location, Bluetooth, push notifications or offline storage?", "priority": "Critical", "reason": "Device capabilities and permissions require explicit planning." },
+        { "text": "What backend or APIs will the app talk to? Do they already exist?", "priority": "Critical", "reason": "Backend availability gates most app features." },
+        { "text": "Should data be available offline and synchronised later?", "priority": "Important", "reason": "Offline mode adds conflict resolution and storage complexity." }
+      ]
+    },
+    {
+      "name": "Budget and timeline",
+      "questions": [
+        { "text": "What is the budget range, and what must be in version one?", "priority": "Critical", "reason": "Mobile scope must fit the available budget." },
+        { "text": "Is there a target release date or store launch window?", "priority": "Important", "reason": "Store review time must be included in planning." }
+      ]
+    }
+  ],
+  "followUpRules": [
+    { "afterQuestionKeywords": ["authentication", "login", "sign up", "oauth"], "answerKeywords": ["yes", "need", "want", "required"], "question": "Should users log in through Google, email or phone?", "priority": "Critical", "reason": "Confirming authentication requires choosing an identity provider." },
+    { "afterQuestionKeywords": ["google", "email or phone", "login through", "providers", "authentication", "login"], "answerKeywords": ["google", "email", "phone", "apple", "both", "and"], "question": "Do you need different roles for administrators and customers?", "priority": "Important", "reason": "Provider choices usually map to different user roles." },
+    { "afterQuestionKeywords": ["push notification", "notifications"], "answerKeywords": ["yes", "need", "want"], "question": "Which events should trigger a push notification, and should users control each type?", "priority": "Important", "reason": "Notification triggers and preferences must be enumerated." },
+    { "afterQuestionKeywords": ["offline", "sync"], "answerKeywords": ["yes", "need", "want"], "question": "When a device reconnects, which copy should win if data changed both online and offline?", "priority": "Critical", "reason": "Conflict resolution is the main risk in offline apps." },
+    { "afterQuestionKeywords": ["camera", "photo", "upload"], "answerKeywords": ["yes", "need", "want"], "question": "Where will uploaded media be stored, and is there a size or file-type limit?", "priority": "Important", "reason": "Storage and limits affect upload design and cost." },
+    { "afterQuestionKeywords": ["ios", "android", "platforms"], "answerKeywords": ["both", "ios", "android"], "question": "Is one shared codebase acceptable, or must each platform feel fully native?", "priority": "Important", "reason": "This decides native versus cross-platform development." }
+  ],
+  "commonMissingRequirements": ["Store accounts", "Backend API access", "Push notification credentials", "Analytics and crash reporting", "Privacy policy for app review", "Offline conflict rules", "Supported OS versions", "Release cadence"],
+  "dependencies": ["Store developer accounts before release", "Backend API contracts before feature work", "Push credentials before notification testing", "Privacy policy before store submission"]
+}

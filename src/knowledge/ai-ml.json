@@ -1,0 +1,76 @@
+{
+  "id": "ai-ml",
+  "category": "ai-ml",
+  "label": "AI / ML project",
+  "description": "Chatbots, recommendation systems, prediction models, document processing or any project that applies machine learning or generative AI.",
+  "keywords": ["ai", "artificial intelligence", "machine learning", "ml", "chatbot", "llm", "nlp", "computer vision", "recommendation", "prediction", "neural network", "generative ai", "rag", "data science", "tensorflow", "pytorch", "speech recognition"],
+  "typicalFeatures": [
+    { "name": "Conversational interface", "keywords": ["chatbot", "chat", "conversation", "assistant", "chat interface"] },
+    { "name": "Document or knowledge-base ingestion", "keywords": ["documents", "knowledge base", "pdf", "rag", "retrieval", "files"] },
+    { "name": "Model inference API", "keywords": ["api", "inference", "endpoint", "model"] },
+    { "name": "Training or fine-tuning pipeline", "keywords": ["train", "training", "fine-tune", "fine tuning", "dataset"] },
+    { "name": "Admin evaluation dashboard", "keywords": ["evaluation", "evals", "dashboard", "monitor", "metrics"] },
+    { "name": "User feedback capture", "keywords": ["feedback", "rating", "thumbs up", "ratings"] },
+    { "name": "Authentication", "keywords": ["login", "auth", "accounts", "users"] },
+    { "name": "Human handoff", "keywords": ["human handoff", "agent", "escalation", "support agent"] }
+  ],
+  "questionCategories": [
+    {
+      "name": "Business objective",
+      "questions": [
+        { "text": "What concrete decision or task should the AI improve, and how will success be measured?", "priority": "Critical", "reason": "AI projects need a measurable outcome, not a technology goal." },
+        { "text": "Who will use the AI output, and what happens when it is wrong?", "priority": "Critical", "reason": "Error cost determines how much validation and human review are needed." },
+        { "text": "Is an AI model actually required, or would deterministic rules solve the problem?", "priority": "Important", "reason": "Challenging the premise avoids unnecessary complexity." }
+      ]
+    },
+    {
+      "name": "Data",
+      "questions": [
+        { "text": "What data do you have today: format, volume, quality and access rights?", "priority": "Critical", "reason": "Data availability is the primary feasibility constraint." },
+        { "text": "Is the data sensitive or subject to privacy regulations such as GDPR or HIPAA?", "priority": "Critical", "reason": "Sensitive data changes storage, retention and model choices." },
+        { "text": "Who owns the data and who may label or annotate it?", "priority": "Important", "reason": "Annotation effort is often underestimated." }
+      ]
+    },
+    {
+      "name": "Model and technology",
+      "questions": [
+        { "text": "Should we use a hosted model API, an open-source model we host, or a trained custom model?", "priority": "Critical", "reason": "This choice drives cost, latency, privacy and maintenance." },
+        { "text": "Are there budget limits for inference or API calls per month?", "priority": "Critical", "reason": "Ongoing inference cost can exceed build cost." },
+        { "text": "What are the latency and throughput expectations?", "priority": "Important", "reason": "Latency targets affect model size and caching strategy." }
+      ]
+    },
+    {
+      "name": "Behaviour and safety",
+      "questions": [
+        { "text": "How should the system behave when it is uncertain or has insufficient information?", "priority": "Critical", "reason": "Explicit uncertainty handling prevents confident wrong answers." },
+        { "text": "Do you need citations or references for AI-generated answers?", "priority": "Important", "reason": "Grounding and citations increase trust and verifiability." },
+        { "text": "What topics, actions or content must the AI refuse to handle?", "priority": "Important", "reason": "Guardrails must be specified before launch." }
+      ]
+    },
+    {
+      "name": "Evaluation and integration",
+      "questions": [
+        { "text": "How will we evaluate quality before launch (test set, human review, acceptance thresholds)?", "priority": "Critical", "reason": "Without evaluation criteria, 'done' cannot be defined." },
+        { "text": "Which systems must the AI integrate with (website, CRM, database, Slack)?", "priority": "Important", "reason": "Integrations determine the API surface and credentials needed." },
+        { "text": "Do users need to see or edit the AI's intermediate reasoning?", "priority": "Optional", "reason": "Transparency needs affect interface design." }
+      ]
+    },
+    {
+      "name": "Budget and timeline",
+      "questions": [
+        { "text": "What is the total budget, including ongoing inference and hosting costs?", "priority": "Critical", "reason": "AI projects have recurring costs that must be surfaced early." },
+        { "text": "What is the deadline, and is a prototype acceptable before production?", "priority": "Important", "reason": "Prototyping first reduces uncertainty." }
+      ]
+    }
+  ],
+  "followUpRules": [
+    { "afterQuestionKeywords": ["chatbot", "conversation", "assistant", "interface"], "answerKeywords": ["yes", "need", "want"], "question": "Should the chatbot answer only from your approved documents, or may it use general model knowledge?", "priority": "Critical", "reason": "Grounding scope is the core trust decision for a chatbot." },
+    { "afterQuestionKeywords": ["approved documents", "knowledge base", "documents", "rag", "retrieval"], "answerKeywords": ["yes", "only", "documents", "pdf"], "question": "How should the system respond when the answer is not found in the provided sources?", "priority": "Critical", "reason": "Fallback behaviour prevents hallucinated answers." },
+    { "afterQuestionKeywords": ["human handoff", "escalation", "agent"], "answerKeywords": ["yes", "need", "want"], "question": "Who receives escalated conversations, and during which hours?", "priority": "Important", "reason": "Handoff needs an owner and availability window." },
+    { "afterQuestionKeywords": ["sensitive", "privacy", "gdpr", "personal data"], "answerKeywords": ["yes", "sensitive", "personal", "health", "financial"], "question": "Must data leave your region or be retained for a specific period?", "priority": "Critical", "reason": "Data residency and retention constrain model hosting." },
+    { "afterQuestionKeywords": ["evaluation", "test set", "quality"], "answerKeywords": ["yes", "need", "want", "human"], "question": "Who can approve a golden test set, and what accuracy threshold counts as acceptable?", "priority": "Important", "reason": "Evaluation needs a named owner and a numeric bar." },
+    { "afterQuestionKeywords": ["hosted model", "open-source", "train", "fine-tune"], "answerKeywords": ["hosted", "api", "open-source", "train", "fine-tune"], "question": "What is the maximum acceptable cost per month for inference and hosting?", "priority": "Critical", "reason": "Model choice depends directly on recurring cost." }
+  ],
+  "commonMissingRequirements": ["Golden evaluation set", "Fallback and refusal behaviour", "Data retention policy", "Inference budget", "Human reviewer", "Citation format", "Rate limits", "Monitoring and logging plan"],
+  "dependencies": ["Data access before any model work", "Evaluation set before quality sign-off", "Hosted model key or GPU access before integration", "Privacy review before processing real data"]
+}

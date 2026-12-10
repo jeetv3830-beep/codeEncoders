@@ -1,0 +1,67 @@
+{
+  "id": "business-software",
+  "category": "business-software",
+  "label": "Business software",
+  "description": "Internal tools and operational systems such as CRM, ERP, booking systems, workflow tools, inventory or school management.",
+  "keywords": ["business software", "crm", "erp", "internal tool", "management system", "management software", "booking system", "inventory system", "workflow", "saas", "administration system", "operations software"],
+  "typicalFeatures": [
+    { "name": "User authentication and roles", "keywords": ["login", "auth", "role", "permission", "access"] },
+    { "name": "Admin panel", "keywords": ["admin", "administration", "back office", "manager"] },
+    { "name": "Data entry forms", "keywords": ["form", "forms", "data entry", "record"] },
+    { "name": "Reporting and exports", "keywords": ["report", "reports", "export", "csv", "pdf"] },
+    { "name": "Notifications", "keywords": ["notification", "email", "sms", "alert", "reminder"] },
+    { "name": "Search and filtering", "keywords": ["search", "filter", "find"] },
+    { "name": "Audit history", "keywords": ["audit", "history", "log", "activity"] },
+    { "name": "Approval workflow", "keywords": ["approval", "approve", "workflow", "status"] }
+  ],
+  "questionCategories": [
+    {
+      "name": "Business process",
+      "questions": [
+        { "text": "Which specific workflow should the software replace or improve, step by step?", "priority": "Critical", "reason": "Business software must mirror a real process to be adopted." },
+        { "text": "Who are the users, and what does each user need to do?", "priority": "Critical", "reason": "User roles and tasks define the feature set and permissions." },
+        { "text": "What does the current process use today: spreadsheets, paper, another tool?", "priority": "Important", "reason": "Existing artefacts reveal hidden requirements and migration needs." }
+      ]
+    },
+    {
+      "name": "Data and records",
+      "questions": [
+        { "text": "What records must be stored, and what fields does each record need?", "priority": "Critical", "reason": "The data model is the core of any business system." },
+        { "text": "Must existing data be imported? In what format and how much?", "priority": "Critical", "reason": "Migration effort is frequently underestimated." },
+        { "text": "Who can create, edit and delete each record type?", "priority": "Critical", "reason": "Write permissions are a security boundary." }
+      ]
+    },
+    {
+      "name": "Roles and approvals",
+      "questions": [
+        { "text": "Do you need different roles for administrators and regular users?", "priority": "Critical", "reason": "Role separation defines access control." },
+        { "text": "Are there approval steps before a record becomes active?", "priority": "Important", "reason": "Approval chains change state machines and notifications." },
+        { "text": "Do you need an audit trail of who changed what and when?", "priority": "Important", "reason": "Audit requirements affect storage and UI." }
+      ]
+    },
+    {
+      "name": "Technical and integration",
+      "questions": [
+        { "text": "Must this integrate with existing systems (accounting, email, payment, identity)?", "priority": "Critical", "reason": "Integrations often determine feasibility." },
+        { "text": "Where will the software run: cloud, on-premise, or an existing server?", "priority": "Important", "reason": "Deployment environment affects architecture and maintenance." },
+        { "text": "Are there compliance or data retention rules for this data?", "priority": "Important", "reason": "Compliance affects storage, logging and deletion behaviour." }
+      ]
+    },
+    {
+      "name": "Budget and timeline",
+      "questions": [
+        { "text": "What is the budget range, and which processes must be in version one?", "priority": "Critical", "reason": "Phasing depends on budget and process criticality." },
+        { "text": "Is there a deadline driven by a business event or contract?", "priority": "Important", "reason": "External deadlines determine what can be cut." }
+      ]
+    }
+  ],
+  "followUpRules": [
+    { "afterQuestionKeywords": ["roles", "administrators", "permissions", "access"], "answerKeywords": ["yes", "admin", "manager", "different", "roles"], "question": "Which specific roles are needed, and what can each role create, edit, approve or delete?", "priority": "Critical", "reason": "A role list without actions cannot be implemented safely." },
+    { "afterQuestionKeywords": ["import", "existing data", "migration", "spreadsheet"], "answerKeywords": ["yes", "excel", "csv", "spreadsheet", "old system"], "question": "Who will clean and validate the imported records before go-live?", "priority": "Important", "reason": "Data ownership must be assigned before migration." },
+    { "afterQuestionKeywords": ["approval", "approve", "workflow", "status"], "answerKeywords": ["yes", "manager", "two", "multiple", "step"], "question": "What happens when an approver is unavailable — can someone else approve or delegate?", "priority": "Important", "reason": "Approval exceptions are common operational blockers." },
+    { "afterQuestionKeywords": ["notification", "email", "sms", "reminder"], "answerKeywords": ["yes", "email", "sms", "alert"], "question": "Which events trigger a notification, and who receives each one?", "priority": "Important", "reason": "Notification rules need explicit triggers and recipients." },
+    { "afterQuestionKeywords": ["audit", "history", "who changed"], "answerKeywords": ["yes", "need", "want"], "question": "How long must audit history be retained, and can it be deleted?", "priority": "Optional", "reason": "Retention and deletion affect storage design." }
+  ],
+  "commonMissingRequirements": ["Role-permission matrix", "Migration data owner", "Record retention rules", "Approval exception handling", "Notification recipients", "Existing system access", "Backup responsibility", "Go-live training needs"],
+  "dependencies": ["Process walkthrough before data modelling", "Source data access before migration", "Role matrix before access control", "Integration credentials before integration work"]
+}

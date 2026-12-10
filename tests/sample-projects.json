@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ecommerce",
+    "name": "E-commerce website",
+    "expectedCategory": "ecommerce",
+    "request": "Build an ecommerce website for a small fashion brand. Customers need a product catalogue with size variants, a shopping cart, online payments through Stripe and user accounts so they can track orders. We want a modern mobile-friendly design. The budget is around $8000 and we need to launch in 8 weeks."
+  },
+  {
+    "id": "food-delivery",
+    "name": "Food delivery app",
+    "expectedCategory": "food-delivery",
+    "request": "We want a food delivery app for our city that lets people browse restaurant menus, add items to a cart, pay online with UPI and track their delivery rider live. Restaurants will manage their own menus through an admin panel. Launch in 3 months."
+  },
+  {
+    "id": "school-management",
+    "name": "School management system",
+    "expectedCategory": "education-management",
+    "request": "Create a school management system for a private school with 800 students. Teachers need to mark daily attendance, manage exams and results, and parents should get SMS reminders for fees and notices. We need role-based access for admin, teachers and parents."
+  },
+  {
+    "id": "ai-chatbot",
+    "name": "AI chatbot",
+    "expectedCategory": "ai-ml",
+    "request": "Build an AI chatbot that answers questions from our PDF documents using retrieval-augmented generation. It should cite sources, refuse to answer when information is missing, and provide an admin evaluation dashboard."
+  },
+  {
+    "id": "portfolio",
+    "name": "Portfolio website",
+    "expectedCategory": "portfolio",
+    "request": "I need a personal portfolio website to showcase my design work and case studies. It should have a project gallery, an about me section, testimonials and a contact form. I can provide all content myself."
+  },
+  {
+    "id": "analytics-dashboard",
+    "name": "Analytics dashboard",
+    "expectedCategory": "dashboard",
+    "request": "We need an analytics dashboard showing sales KPIs with charts and date-range filters. Data comes from our PostgreSQL database and should refresh hourly. Only managers should see revenue metrics."
+  },
+  {
+    "id": "custom",
+    "name": "Unusual custom project",
+    "expectedCategory": "custom",
+    "request": "We run a small astronomy club and need a tool that automatically converts telescope observation logs into printable star charts, with a simple upload form, custom rules for brightness thresholds and exports as PDF. It must run offline on a laptop."
+  }
+]

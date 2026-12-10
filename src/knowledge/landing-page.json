@@ -1,0 +1,65 @@
+{
+  "id": "landing-page",
+  "category": "landing-page",
+  "label": "Landing page",
+  "description": "Single focused page built for one campaign or conversion action, typically with a hero, proof and a call to action.",
+  "keywords": ["landing page", "squeeze page", "sales page", "single page", "campaign page", "waitlist page", "signup page", "promo page", "conversion page"],
+  "typicalFeatures": [
+    { "name": "Hero section", "keywords": ["hero", "headline", "above the fold"] },
+    { "name": "Call to action", "keywords": ["cta", "call to action", "sign up", "book a demo", "buy now"] },
+    { "name": "Lead capture form", "keywords": ["form", "email capture", "lead", "waitlist", "signup"] },
+    { "name": "Social proof", "keywords": ["testimonial", "logo", "social proof", "reviews", "trust"] },
+    { "name": "Pricing section", "keywords": ["pricing", "price", "plans", "packages"] },
+    { "name": "FAQ", "keywords": ["faq", "frequently asked", "questions"] },
+    { "name": "Analytics and tracking pixels", "keywords": ["tracking", "pixel", "analytics", "conversion tracking"] }
+  ],
+  "questionCategories": [
+    {
+      "name": "Campaign goal",
+      "questions": [
+        { "text": "What is the single conversion action this page must drive?", "priority": "Critical", "reason": "A landing page with multiple goals usually converts poorly." },
+        { "text": "Who is the exact audience arriving on this page, and from which channel?", "priority": "Critical", "reason": "Message must match the traffic source and audience." },
+        { "text": "What happens immediately after someone converts?", "priority": "Critical", "reason": "Post-conversion flow is part of the experience." }
+      ]
+    },
+    {
+      "name": "Message and content",
+      "questions": [
+        { "text": "Do you have a headline, copy and offer already, or should we write them?", "priority": "Important", "reason": "Copy ownership and quality determine timeline." },
+        { "text": "What proof do you have: testimonials, numbers, client logos, case studies?", "priority": "Important", "reason": "Proof is the main persuasion lever on a landing page." },
+        { "text": "What objections must the page overcome?", "priority": "Important", "reason": "Objection handling shapes section order." }
+      ]
+    },
+    {
+      "name": "Design",
+      "questions": [
+        { "text": "Do you have brand assets and a reference page you want to emulate?", "priority": "Important", "reason": "Assets and references keep design aligned." },
+        { "text": "Is the page primarily for mobile or desktop visitors?", "priority": "Important", "reason": "Traffic mix determines above-the-fold design." },
+        { "text": "Are there legal requirements such as a privacy policy or cookie banner?", "priority": "Important", "reason": "Compliance elements are often forgotten until launch." }
+      ]
+    },
+    {
+      "name": "Technical and measurement",
+      "questions": [
+        { "text": "Where should leads go (email, CRM, spreadsheet) and do we need automation?", "priority": "Critical", "reason": "Lead delivery is the whole point of the page." },
+        { "text": "Which analytics, pixels or A/B testing tools must be installed?", "priority": "Important", "reason": "Tracking must be planned before launch, not after." },
+        { "text": "Do you need a custom domain or subdomain for this page?", "priority": "Optional", "reason": "DNS setup needs lead time and owner access." }
+      ]
+    },
+    {
+      "name": "Budget and timeline",
+      "questions": [
+        { "text": "What is the budget range?", "priority": "Important", "reason": "Budget determines copywriting and design depth." },
+        { "text": "Is there a campaign launch date?", "priority": "Critical", "reason": "Campaign dates are usually immovable." }
+      ]
+    }
+  ],
+  "followUpRules": [
+    { "afterQuestionKeywords": ["conversion action", "cta", "sign up", "goal"], "answerKeywords": ["sign up", "book", "buy", "download", "waitlist", "demo"], "question": "Should the form ask only for an email, or do you need more fields such as name, company or budget?", "priority": "Critical", "reason": "Field count directly affects conversion rate and lead quality." },
+    { "afterQuestionKeywords": ["testimonial", "proof", "logos", "numbers"], "answerKeywords": ["yes", "have", "some", "client"], "question": "Do you have written permission to display those testimonials and logos publicly?", "priority": "Important", "reason": "Using proof without permission is a legal and trust risk." },
+    { "afterQuestionKeywords": ["leads", "crm", "email", "delivery"], "answerKeywords": ["email", "crm", "sheet", "hubspot", "google"], "question": "Do you need an automatic acknowledgement email to the person who converts?", "priority": "Important", "reason": "Confirmation emails affect trust and deliverability." },
+    { "afterQuestionKeywords": ["a/b testing", "tracking", "pixels"], "answerKeywords": ["yes", "need", "want", "facebook", "google"], "question": "Which conversion event should be sent to each tracking tool?", "priority": "Important", "reason": "Event definitions must match the campaign objective." }
+  ],
+  "commonMissingRequirements": ["Offer definition", "Copy owner", "Lead destination", "Tracking plan", "Post-conversion email", "Privacy policy", "Domain access", "Approval chain for copy"],
+  "dependencies": ["Offer and copy before design", "Lead destination before form build", "Tracking IDs before launch", "Permission for proof assets before publication"]
+}

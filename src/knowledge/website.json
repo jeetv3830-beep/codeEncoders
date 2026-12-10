@@ -1,0 +1,64 @@
+{
+  "id": "website",
+  "category": "website",
+  "label": "Website",
+  "description": "General informational or corporate website with content pages, navigation and contact forms.",
+  "keywords": ["website", "web site", "site", "webpage", "web page", "cms", "content management", "corporate site", "business website", "informational website"],
+  "typicalFeatures": [
+    { "name": "Home page", "keywords": ["home page", "homepage", "landing"] },
+    { "name": "About / services pages", "keywords": ["about", "services", "pages"] },
+    { "name": "Contact form", "keywords": ["contact form", "contact us", "enquiry", "inquiry"] },
+    { "name": "Content management system", "keywords": ["cms", "content management", "edit content", "admin panel"] },
+    { "name": "Blog", "keywords": ["blog", "articles", "news"] },
+    { "name": "Search", "keywords": ["search"] },
+    { "name": "Analytics integration", "keywords": ["analytics", "google analytics", "tracking"] }
+  ],
+  "questionCategories": [
+    {
+      "name": "Business",
+      "questions": [
+        { "text": "What is the primary goal of this website: brand awareness, lead generation, support, or something else?", "priority": "Critical", "reason": "The goal determines information architecture and success metrics." },
+        { "text": "Who is the primary audience, and what action should they take on the site?", "priority": "Critical", "reason": "Audience and desired action drive content and calls to action." },
+        { "text": "Which pages or sections must be included at launch?", "priority": "Critical", "reason": "Page inventory defines the scope of the first deliverable." }
+      ]
+    },
+    {
+      "name": "Content",
+      "questions": [
+        { "text": "Will you provide all text and images, or should they be drafted as part of the project?", "priority": "Important", "reason": "Content ownership is a common cause of delayed launches." },
+        { "text": "Do you need a CMS so non-technical staff can edit content?", "priority": "Important", "reason": "Editing needs change the technical approach and cost." },
+        { "text": "Will the site be available in more than one language?", "priority": "Optional", "reason": "Localisation affects content structure and effort." }
+      ]
+    },
+    {
+      "name": "Design",
+      "questions": [
+        { "text": "Do you have brand guidelines, a logo and a colour palette we should follow?", "priority": "Important", "reason": "Existing brand assets constrain the visual design." },
+        { "text": "Are there reference websites whose style you like? Which aspects?", "priority": "Optional", "reason": "References make design expectations concrete." },
+        { "text": "Must the site meet any accessibility standard such as WCAG 2.1 AA?", "priority": "Important", "reason": "Accessibility requirements affect markup and testing." }
+      ]
+    },
+    {
+      "name": "Technical requirements",
+      "questions": [
+        { "text": "Do you need a specific technology, hosting provider or existing domain to work with?", "priority": "Important", "reason": "Existing infrastructure may constrain the stack." },
+        { "text": "Which devices and browsers must be supported?", "priority": "Important", "reason": "Support targets define responsive and compatibility testing." },
+        { "text": "Do you need analytics, forms, email delivery or third-party integrations?", "priority": "Important", "reason": "Integrations often require credentials and extra setup." }
+      ]
+    },
+    {
+      "name": "Budget and timeline",
+      "questions": [
+        { "text": "What is your target budget range, and is it fixed or flexible?", "priority": "Critical", "reason": "Budget determines which features are realistically deliverable." },
+        { "text": "What is the target launch date, and is there a hard deadline?", "priority": "Critical", "reason": "Deadlines drive prioritisation and delivery planning." }
+      ]
+    }
+  ],
+  "followUpRules": [
+    { "afterQuestionKeywords": ["cms", "content management", "edit content"], "answerKeywords": ["yes", "need", "required", "want"], "question": "Who should be able to edit content, and should editors have different permissions from administrators?", "priority": "Important", "reason": "CMS answers usually reveal a need for roles and permissions." },
+    { "afterQuestionKeywords": ["contact form", "forms", "email"], "answerKeywords": ["yes", "need", "want"], "question": "Where should form submissions be delivered, and do you need an automatic acknowledgement email?", "priority": "Important", "reason": "Form delivery details are needed before integration work can start." },
+    { "afterQuestionKeywords": ["analytics", "tracking"], "answerKeywords": ["yes", "need", "want"], "question": "Which metrics matter most, and do you already have an analytics account?", "priority": "Optional", "reason": "Tracking goals determine what must be instrumented." }
+  ],
+  "commonMissingRequirements": ["Page inventory", "Content ownership", "SEO expectations", "Hosting and domain access", "Analytics and tracking goals", "Maintenance responsibility after launch"],
+  "dependencies": ["Content must be supplied before design sign-off", "Domain and hosting access needed before deployment", "Brand assets needed before visual design"]
+}

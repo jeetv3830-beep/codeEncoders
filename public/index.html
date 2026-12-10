@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="BriefReady AI Engine — turn vague client requests into structured project requirements." />
+  <title>BriefReady · AI Requirement Discovery</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="brand-name">
+          <strong>BriefReady</strong>
+          <span>AI Engine</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="mode-pill" class="pill pill-muted">Checking engine…</span>
+        <span id="session-chip" class="session-chip" hidden></span>
+        <button id="reset-btn" class="btn btn-ghost btn-sm" type="button">Reset project</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Requirement discovery workspace</p>
+          <h1>Turn vague client requests into <em>clear requirements.</em></h1>
+          <p class="hero-sub">BriefReady analyses the request, asks the right questions, and builds a brief your team can actually quote from.</p>
+        </div>
+        <div class="hero-facts" aria-label="Engine highlights">
+          <div><strong>11</strong><span>project domains</span></div>
+          <div><strong>3</strong><span>priority levels</span></div>
+          <div><strong>0</strong><span>guessed facts</span></div>
+        </div>
+      </section>
+
+      <div id="error-banner" class="banner banner-error" role="alert" hidden></div>
+
+      <div class="two-column">
+        <section class="card" id="input-card">
+          <div class="card-head">
+            <div>
+              <span class="step">01 / INPUT</span>
+              <h2>Project description</h2>
+            </div>
+            <span class="card-hint">
+              Paste the client's message
+              <button type="button" class="icon-btn clear-icon" data-clear-field="request-input" data-clear-label="client message" data-clear-confirm="true" aria-label="Clear client message" title="Clear client message">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </span>
+          </div>
+          <div class="card-body">
+            <label class="sr-only" for="request-input">Client project request</label>
+            <textarea id="request-input" rows="9" maxlength="20000" placeholder="e.g. We need an online store for a small fashion brand with product variants, cart, Stripe payments and customer accounts. Budget is around $8000 and we want to launch in 8 weeks."></textarea>
+            <div class="input-meta">
+              <span id="char-count">0 characters</span>
+              <span>Minimum 10 characters</span>
+            </div>
+            <p class="field-label">Try a sample project</p>
+            <div id="samples" class="samples"></div>
+          </div>
+          <div class="card-foot">
+            <button id="analyse-btn" class="btn btn-primary" type="button">Analyse project</button>
+          </div>
+        </section>
+
+        <section class="card" id="analysis-card">
+          <div class="card-head">
+            <div>
+              <span class="step">02 / ANALYSIS</span>
+              <h2>Understanding</h2>
+            </div>
+            <span id="summary-copy-slot"></span>
+          </div>
+          <div class="card-body">
+            <div id="analysis-empty" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">◎</div>
+              <h3>No analysis yet</h3>
+              <p>Describe a project and run the analysis to see its category, objective and extracted requirements.</p>
+            </div>
+            <div id="analysis-content" hidden>
+              <div class="category-block">
+                <div>
+                  <span class="field-label">Detected project type</span>
+                  <h3 id="category-name">—</h3>
+                </div>
+                <div class="confidence">
+                  <span id="confidence-value">0%</span>
+                  <div class="confidence-track"><div id="confidence-fill"></div></div>
+                  <span class="field-label">confidence</span>
+                </div>
+              </div>
+              <p id="category-rationale" class="muted"></p>
+              <div class="objective-block">
+                <span class="field-label">Project objective</span>
+                <p id="objective-text"></p>
+                <p id="objective-evidence" class="evidence" hidden></p>
+              </div>
+              <div class="requirements-head">
+                <span class="field-label">Extracted requirements</span>
+                <div class="status-legend">
+                  <span><i class="dot dot-confirmed"></i>confirmed</span>
+                  <span><i class="dot dot-unclear"></i>unclear</span>
+                  <span><i class="dot dot-missing"></i>missing</span>
+                </div>
+              </div>
+              <div id="requirements-toolbar" class="mini-toolbar"></div>
+              <div id="requirements-list" class="requirements-list"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" id="workspace-card">
+        <div class="card-head">
+          <div>
+            <span class="step">03 / WORKSPACE</span>
+            <h2>Client conversation workspace</h2>
+          </div>
+          <span class="card-hint">Private drafting area — nothing here is sent to the AI</span>
+        </div>
+        <div class="card-body workspace-grid">
+          <div class="workspace-field">
+            <div class="field-with-action">
+              <span class="field-label">Personal notes</span>
+              <button type="button" class="icon-btn clear-icon" data-clear-field="notes-input" data-clear-label="personal notes" data-clear-confirm="true" aria-label="Clear personal notes" title="Clear personal notes">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+            <textarea id="notes-input" rows="3" placeholder="Only visible to you. Jot down context, decisions or follow-ups…"></textarea>
+            <div class="composer-row">
+              <div>
+                <div class="field-with-action">
+                  <span class="field-label">Message greeting</span>
+                  <button type="button" class="icon-btn clear-icon" data-clear-field="greeting-input" data-clear-label="greeting" data-clear-confirm="false" aria-label="Clear greeting" title="Clear greeting">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  </button>
+                </div>
+                <input id="greeting-input" class="composer-input" type="text" maxlength="300" placeholder="Hi! Thanks for sharing your project idea." />
+              </div>
+              <div>
+                <div class="field-with-action">
+                  <span class="field-label">Message closing</span>
+                  <button type="button" class="icon-btn clear-icon" data-clear-field="closing-input" data-clear-label="closing" data-clear-confirm="false" aria-label="Clear closing" title="Clear closing">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  </button>
+                </div>
+                <input id="closing-input" class="composer-input" type="text" maxlength="300" placeholder="Thank you! Looking forward to your response." />
+              </div>
+            </div>
+          </div>
+          <div class="workspace-preview">
+            <div class="preview-head">
+              <span class="field-label">Client-facing message preview</span>
+              <span id="copy-message-slot"></span>
+            </div>
+            <pre id="message-preview" class="message-preview"></pre>
+            <p class="preview-note">Only your greeting, headings, questions and closing are copied. No internal scores, IDs or notes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="questions-card">
+        <div class="card-head">
+          <div>
+            <span class="step">04 / DISCOVERY</span>
+            <h2>Questions to ask the client</h2>
+          </div>
+          <span id="question-count" class="counter">0 questions</span>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar">
+            <input id="question-search" type="search" placeholder="Filter questions by text or category…" aria-label="Filter questions" />
+            <button type="button" class="icon-btn clear-icon" data-clear-field="question-search" data-clear-label="question filter" data-clear-confirm="false" aria-label="Clear question filter" title="Clear question filter">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <div id="questions-empty" class="empty-state empty-compact">
+            <div class="empty-icon" aria-hidden="true">?</div>
+            <h3>Questions will appear here</h3>
+            <p>After analysis, BriefReady asks category-specific questions ordered by priority.</p>
+          </div>
+          <div id="questions-list" class="question-groups" hidden></div>
+        </div>
+      </section>
+
+      <section class="card" id="followups-card">
+        <div class="card-head">
+          <div>
+            <span class="step">05 / ADAPTIVE</span>
+            <h2>Follow-up questions</h2>
+          </div>
+          <button id="followup-btn" class="btn btn-secondary btn-sm" type="button" disabled>Generate follow-ups</button>
+        </div>
+        <div class="card-body">
+          <div id="followups-empty" class="empty-state empty-compact">
+            <div class="empty-icon" aria-hidden="true">↳</div>
+            <h3>Based on the client's answers</h3>
+            <p>Answer a few questions, then generate deeper follow-ups built from those answers.</p>
+          </div>
+          <div id="followups-list" class="question-groups" hidden></div>
+        </div>
+      </section>
+
+      <section class="card" id="brief-card">
+        <div class="card-head">
+          <div>
+            <span class="step">06 / DELIVERABLE</span>
+            <h2>Final project brief</h2>
+          </div>
+          <div class="card-head-actions">
+            <span id="brief-copy-slot"></span>
+            <button id="brief-btn" class="btn btn-primary btn-sm" type="button" disabled>Generate final brief</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="brief-empty" class="empty-state empty-compact">
+            <div class="empty-icon" aria-hidden="true">▤</div>
+            <h3>Ready when you are</h3>
+            <p>Generate a structured brief with confirmed facts, open questions, risks and suggestions.</p>
+          </div>
+          <div id="brief-content" hidden></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>BriefReady AI Engine · evidence-first requirement discovery</span>
+      <span id="footer-mode"></span>
+    </footer>
+  </div>
+
+  <div id="br-toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <dialog id="br-confirm-dialog" class="confirm-dialog" aria-labelledby="br-confirm-title">
+    <form method="dialog" class="confirm-card">
+      <h3 id="br-confirm-title">Are you sure?</h3>
+      <p id="br-confirm-message"></p>
+      <div id="br-confirm-typed" class="confirm-typed" hidden>
+        <label for="br-confirm-input">Type <strong id="br-confirm-word"></strong> to confirm</label>
+        <input id="br-confirm-input" type="text" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary" value="cancel" type="submit">Cancel</button>
+        <button id="br-confirm-accept" class="btn btn-danger" value="confirm" type="submit">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/ui.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

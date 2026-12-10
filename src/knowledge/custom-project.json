@@ -1,0 +1,65 @@
+{
+  "id": "custom-project",
+  "category": "custom",
+  "label": "Unknown or custom project",
+  "description": "Fallback knowledge for projects that do not fit a standard template: research tools, hardware interfaces, unusual workflows or anything unclear.",
+  "keywords": ["custom", "unusual", "unique", "prototype", "experiment", "tool", "system", "platform", "automation", "integration"],
+  "typicalFeatures": [
+    { "name": "User interface", "keywords": ["interface", "ui", "screen", "frontend", "website", "app"] },
+    { "name": "Data input or import", "keywords": ["data", "import", "upload", "input", "form"] },
+    { "name": "Data output or export", "keywords": ["export", "output", "report", "download", "result"] },
+    { "name": "Authentication", "keywords": ["login", "auth", "user", "account"] },
+    { "name": "Integrations", "keywords": ["api", "integration", "connect", "webhook", "third-party"] },
+    { "name": "Automation logic", "keywords": ["automatic", "automation", "workflow", "trigger", "schedule"] }
+  ],
+  "questionCategories": [
+    {
+      "name": "Problem framing",
+      "questions": [
+        { "text": "In your own words, what problem does this project solve and for whom?", "priority": "Critical", "reason": "Custom projects need the problem stated before any solution is assumed." },
+        { "text": "What does a successful outcome look like in practice?", "priority": "Critical", "reason": "A concrete success picture replaces vague scope." },
+        { "text": "Is there anything this project explicitly does NOT need to do?", "priority": "Critical", "reason": "Negative scope prevents assumptions from creeping in." }
+      ]
+    },
+    {
+      "name": "Users and context",
+      "questions": [
+        { "text": "Who will use it, in what environment, and how often?", "priority": "Critical", "reason": "Usage context drives interface and reliability choices." },
+        { "text": "Is this replacing an existing manual process or tool? Which one?", "priority": "Important", "reason": "Existing processes reveal hidden requirements and migration needs." },
+        { "text": "Are there existing systems it must connect to?", "priority": "Important", "reason": "Unknown integrations are a major source of surprises." }
+      ]
+    },
+    {
+      "name": "Scope and constraints",
+      "questions": [
+        { "text": "What is the smallest useful version you would be happy to launch first?", "priority": "Critical", "reason": "An MVP boundary makes unusual projects feasible." },
+        { "text": "Are there technical, legal, safety or regulatory constraints we must respect?", "priority": "Critical", "reason": "Constraints can invalidate otherwise reasonable approaches." },
+        { "text": "What assumptions are we allowed to make, and which must be confirmed with you?", "priority": "Important", "reason": "Explicit assumptions prevent accidental invention." }
+      ]
+    },
+    {
+      "name": "Technical preferences",
+      "questions": [
+        { "text": "Are there required languages, platforms, devices or hosting environments?", "priority": "Important", "reason": "Platform constraints determine the entire architecture." },
+        { "text": "What data will be processed, and where may it be stored?", "priority": "Critical", "reason": "Data sensitivity and location affect design and compliance." },
+        { "text": "How should the system behave when something fails or data is missing?", "priority": "Important", "reason": "Failure behaviour must be designed, not discovered." }
+      ]
+    },
+    {
+      "name": "Budget and timeline",
+      "questions": [
+        { "text": "What budget range is available for the first version?", "priority": "Critical", "reason": "Custom work needs a hard scope boundary." },
+        { "text": "Is there a deadline, and what is driving it?", "priority": "Important", "reason": "The reason for a deadline determines what can be traded off." }
+      ]
+    }
+  ],
+  "followUpRules": [
+    { "afterQuestionKeywords": ["problem", "solve", "successful outcome"], "answerKeywords": ["yes", "need", "want", "because"], "question": "How would you know the problem is solved without asking us — what would be different?", "priority": "Critical", "reason": "Observable outcomes make success testable." },
+    { "afterQuestionKeywords": ["existing manual process", "existing system", "connect"], "answerKeywords": ["yes", "spreadsheet", "excel", "old", "system"], "question": "Can you provide a sample of the current inputs and outputs so we can match the format?", "priority": "Critical", "reason": "Real samples expose fields that verbal descriptions omit." },
+    { "afterQuestionKeywords": ["smallest useful version", "mvp", "first version"], "answerKeywords": ["just", "only", "first", "basic", "simple"], "question": "Which features would you be comfortable postponing to a second version?", "priority": "Important", "reason": "An explicit deferral list protects the MVP boundary." },
+    { "afterQuestionKeywords": ["data", "where may it be stored", "sensitive"], "answerKeywords": ["yes", "personal", "private", "local", "cloud"], "question": "Who is allowed to view or export that data after launch?", "priority": "Critical", "reason": "Access rules must be decided before storage design." },
+    { "afterQuestionKeywords": ["fails", "missing data", "behave"], "answerKeywords": ["error", "notify", "retry", "stop"], "question": "Should failures be visible to end users or handled silently with a log?", "priority": "Important", "reason": "Error visibility affects both UX and support load." }
+  ],
+  "commonMissingRequirements": ["Problem statement", "Success criteria", "Negative scope", "MVP boundary", "Data samples", "Failure behaviour", "Integration access", "Assumption register"],
+  "dependencies": ["Problem statement before solution design", "Sample data before modelling", "Access to existing systems before integration", "Constraints review before technology selection"]
+}
